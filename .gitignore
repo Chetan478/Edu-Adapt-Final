@@ -1,0 +1,47 @@
+# Frontend
+node_modules/
+dist/
+
+# Backend
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite3
+
+# SQLite companion files and test caches
+*.sqlite
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local developer / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+.mypy_cache/
+.ruff_cache/
+*.pyo
+
+# Local secrets and private keys
+*.pem
+*.key

@@ -1,0 +1,641 @@
+[
+  {
+    "name": "eduadapt-logo",
+    "folder": "branding",
+    "file": "public/assets/branding/eduadapt-logo.png",
+    "dimensions": [
+      369,
+      235
+    ]
+  },
+  {
+    "name": "girl-student-headphones",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/girl-student-headphones.png",
+    "dimensions": [
+      368,
+      240
+    ]
+  },
+  {
+    "name": "boy-student-headphones",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/boy-student-headphones.png",
+    "dimensions": [
+      364,
+      245
+    ]
+  },
+  {
+    "name": "girl-student-glasses",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/girl-student-glasses.png",
+    "dimensions": [
+      384,
+      235
+    ]
+  },
+  {
+    "name": "girl-student",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/girl-student.png",
+    "dimensions": [
+      140,
+      167
+    ]
+  },
+  {
+    "name": "boy-student",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/boy-student.png",
+    "dimensions": [
+      135,
+      170
+    ]
+  },
+  {
+    "name": "neutral-student",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/neutral-student.png",
+    "dimensions": [
+      140,
+      169
+    ]
+  },
+  {
+    "name": "ai-robot-waving",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/ai-robot-waving.png",
+    "dimensions": [
+      203,
+      190
+    ]
+  },
+  {
+    "name": "ai-robot-reading",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/ai-robot-reading.png",
+    "dimensions": [
+      167,
+      189
+    ]
+  },
+  {
+    "name": "ai-robot-graduation",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/ai-robot-graduation.png",
+    "dimensions": [
+      205,
+      195
+    ]
+  },
+  {
+    "name": "ai-robot-laptop",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/ai-robot-laptop.png",
+    "dimensions": [
+      166,
+      184
+    ]
+  },
+  {
+    "name": "ai-robot-thinking",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/ai-robot-thinking.png",
+    "dimensions": [
+      200,
+      190
+    ]
+  },
+  {
+    "name": "paper-airplane",
+    "folder": "doodles",
+    "file": "public/assets/doodles/paper-airplane.png",
+    "dimensions": [
+      141,
+      114
+    ]
+  },
+  {
+    "name": "star-decorations",
+    "folder": "decorations",
+    "file": "public/assets/decorations/star-decorations.png",
+    "dimensions": [
+      146,
+      107
+    ]
+  },
+  {
+    "name": "books-stack",
+    "folder": "doodles",
+    "file": "public/assets/doodles/books-stack.png",
+    "dimensions": [
+      188,
+      144
+    ]
+  },
+  {
+    "name": "open-book",
+    "folder": "doodles",
+    "file": "public/assets/doodles/open-book.png",
+    "dimensions": [
+      155,
+      118
+    ]
+  },
+  {
+    "name": "notebook",
+    "folder": "doodles",
+    "file": "public/assets/doodles/notebook.png",
+    "dimensions": [
+      100,
+      127
+    ]
+  },
+  {
+    "name": "clipboard-checklist",
+    "folder": "doodles",
+    "file": "public/assets/doodles/clipboard-checklist.png",
+    "dimensions": [
+      115,
+      131
+    ]
+  },
+  {
+    "name": "task-list",
+    "folder": "doodles",
+    "file": "public/assets/doodles/task-list.png",
+    "dimensions": [
+      105,
+      140
+    ]
+  },
+  {
+    "name": "lightbulb",
+    "folder": "doodles",
+    "file": "public/assets/doodles/lightbulb.png",
+    "dimensions": [
+      95,
+      140
+    ]
+  },
+  {
+    "name": "pencil",
+    "folder": "doodles",
+    "file": "public/assets/doodles/pencil.png",
+    "dimensions": [
+      80,
+      136
+    ]
+  },
+  {
+    "name": "pen",
+    "folder": "doodles",
+    "file": "public/assets/doodles/pen.png",
+    "dimensions": [
+      60,
+      136
+    ]
+  },
+  {
+    "name": "pen-holder",
+    "folder": "doodles",
+    "file": "public/assets/doodles/pen-holder.png",
+    "dimensions": [
+      90,
+      140
+    ]
+  },
+  {
+    "name": "alarm-clock",
+    "folder": "doodles",
+    "file": "public/assets/doodles/alarm-clock.png",
+    "dimensions": [
+      95,
+      119
+    ]
+  },
+  {
+    "name": "calendar",
+    "folder": "doodles",
+    "file": "public/assets/doodles/calendar.png",
+    "dimensions": [
+      130,
+      125
+    ]
+  },
+  {
+    "name": "graduation-cap",
+    "folder": "doodles",
+    "file": "public/assets/doodles/graduation-cap.png",
+    "dimensions": [
+      150,
+      115
+    ]
+  },
+  {
+    "name": "trophy",
+    "folder": "doodles",
+    "file": "public/assets/doodles/trophy.png",
+    "dimensions": [
+      115,
+      124
+    ]
+  },
+  {
+    "name": "achievement-medal",
+    "folder": "doodles",
+    "file": "public/assets/doodles/achievement-medal.png",
+    "dimensions": [
+      114,
+      129
+    ]
+  },
+  {
+    "name": "programming-laptop",
+    "folder": "icons",
+    "file": "public/assets/icons/programming-laptop.png",
+    "dimensions": [
+      165,
+      137
+    ]
+  },
+  {
+    "name": "database",
+    "folder": "icons",
+    "file": "public/assets/icons/database.png",
+    "dimensions": [
+      140,
+      134
+    ]
+  },
+  {
+    "name": "network-topology",
+    "folder": "icons",
+    "file": "public/assets/icons/network-topology.png",
+    "dimensions": [
+      135,
+      116
+    ]
+  },
+  {
+    "name": "settings-gears",
+    "folder": "icons",
+    "file": "public/assets/icons/settings-gears.png",
+    "dimensions": [
+      130,
+      127
+    ]
+  },
+  {
+    "name": "desktop-monitor",
+    "folder": "icons",
+    "file": "public/assets/icons/desktop-monitor.png",
+    "dimensions": [
+      140,
+      132
+    ]
+  },
+  {
+    "name": "cloud-upload",
+    "folder": "icons",
+    "file": "public/assets/icons/cloud-upload.png",
+    "dimensions": [
+      110,
+      127
+    ]
+  },
+  {
+    "name": "security-shield",
+    "folder": "icons",
+    "file": "public/assets/icons/security-shield.png",
+    "dimensions": [
+      130,
+      133
+    ]
+  },
+  {
+    "name": "ai-chip",
+    "folder": "icons",
+    "file": "public/assets/icons/ai-chip.png",
+    "dimensions": [
+      130,
+      126
+    ]
+  },
+  {
+    "name": "analytics-chart",
+    "folder": "icons",
+    "file": "public/assets/icons/analytics-chart.png",
+    "dimensions": [
+      130,
+      132
+    ]
+  },
+  {
+    "name": "learning-target",
+    "folder": "icons",
+    "file": "public/assets/icons/learning-target.png",
+    "dimensions": [
+      125,
+      136
+    ]
+  },
+  {
+    "name": "gaming-controller",
+    "folder": "icons",
+    "file": "public/assets/icons/gaming-controller.png",
+    "dimensions": [
+      130,
+      135
+    ]
+  },
+  {
+    "name": "audio-headphones",
+    "folder": "icons",
+    "file": "public/assets/icons/audio-headphones.png",
+    "dimensions": [
+      125,
+      137
+    ]
+  },
+  {
+    "name": "pdf-file",
+    "folder": "icons",
+    "file": "public/assets/icons/pdf-file.png",
+    "dimensions": [
+      98,
+      110
+    ]
+  },
+  {
+    "name": "doc-file",
+    "folder": "icons",
+    "file": "public/assets/icons/doc-file.png",
+    "dimensions": [
+      98,
+      110
+    ]
+  },
+  {
+    "name": "ppt-file",
+    "folder": "icons",
+    "file": "public/assets/icons/ppt-file.png",
+    "dimensions": [
+      96,
+      110
+    ]
+  },
+  {
+    "name": "txt-file",
+    "folder": "icons",
+    "file": "public/assets/icons/txt-file.png",
+    "dimensions": [
+      93,
+      110
+    ]
+  },
+  {
+    "name": "image-file",
+    "folder": "icons",
+    "file": "public/assets/icons/image-file.png",
+    "dimensions": [
+      92,
+      101
+    ]
+  },
+  {
+    "name": "video-file",
+    "folder": "icons",
+    "file": "public/assets/icons/video-file.png",
+    "dimensions": [
+      90,
+      107
+    ]
+  },
+  {
+    "name": "audio-file",
+    "folder": "icons",
+    "file": "public/assets/icons/audio-file.png",
+    "dimensions": [
+      105,
+      106
+    ]
+  },
+  {
+    "name": "code-file",
+    "folder": "icons",
+    "file": "public/assets/icons/code-file.png",
+    "dimensions": [
+      89,
+      106
+    ]
+  },
+  {
+    "name": "chat-bubble",
+    "folder": "ui-elements",
+    "file": "public/assets/ui-elements/chat-bubble.png",
+    "dimensions": [
+      110,
+      96
+    ]
+  },
+  {
+    "name": "help-bubble",
+    "folder": "ui-elements",
+    "file": "public/assets/ui-elements/help-bubble.png",
+    "dimensions": [
+      80,
+      94
+    ]
+  },
+  {
+    "name": "alert-bubble",
+    "folder": "ui-elements",
+    "file": "public/assets/ui-elements/alert-bubble.png",
+    "dimensions": [
+      80,
+      90
+    ]
+  },
+  {
+    "name": "rating-bubble",
+    "folder": "ui-elements",
+    "file": "public/assets/ui-elements/rating-bubble.png",
+    "dimensions": [
+      123,
+      101
+    ]
+  },
+  {
+    "name": "search-bar",
+    "folder": "ui-elements",
+    "file": "public/assets/ui-elements/search-bar.png",
+    "dimensions": [
+      336,
+      102
+    ]
+  },
+  {
+    "name": "desk-lamp",
+    "folder": "doodles",
+    "file": "public/assets/doodles/desk-lamp.png",
+    "dimensions": [
+      150,
+      175
+    ]
+  },
+  {
+    "name": "mini-checklist",
+    "folder": "doodles",
+    "file": "public/assets/doodles/mini-checklist.png",
+    "dimensions": [
+      100,
+      90
+    ]
+  },
+  {
+    "name": "study-desk",
+    "folder": "illustrations",
+    "file": "public/assets/illustrations/study-desk.png",
+    "dimensions": [
+      350,
+      116
+    ]
+  },
+  {
+    "name": "presentation-board",
+    "folder": "doodles",
+    "file": "public/assets/doodles/presentation-board.png",
+    "dimensions": [
+      140,
+      175
+    ]
+  },
+  {
+    "name": "globe",
+    "folder": "doodles",
+    "file": "public/assets/doodles/globe.png",
+    "dimensions": [
+      120,
+      147
+    ]
+  },
+  {
+    "name": "student-backpack",
+    "folder": "doodles",
+    "file": "public/assets/doodles/student-backpack.png",
+    "dimensions": [
+      140,
+      151
+    ]
+  },
+  {
+    "name": "graduation-books",
+    "folder": "doodles",
+    "file": "public/assets/doodles/graduation-books.png",
+    "dimensions": [
+      215,
+      161
+    ]
+  },
+  {
+    "name": "lavender-blob",
+    "folder": "decorations",
+    "file": "public/assets/decorations/lavender-blob.png",
+    "dimensions": [
+      160,
+      172
+    ]
+  },
+  {
+    "name": "peach-blob",
+    "folder": "decorations",
+    "file": "public/assets/decorations/peach-blob.png",
+    "dimensions": [
+      175,
+      115
+    ]
+  },
+  {
+    "name": "blue-blob",
+    "folder": "decorations",
+    "file": "public/assets/decorations/blue-blob.png",
+    "dimensions": [
+      245,
+      124
+    ]
+  },
+  {
+    "name": "purple-blob",
+    "folder": "decorations",
+    "file": "public/assets/decorations/purple-blob.png",
+    "dimensions": [
+      205,
+      114
+    ]
+  },
+  {
+    "name": "curved-lines",
+    "folder": "decorations",
+    "file": "public/assets/decorations/curved-lines.png",
+    "dimensions": [
+      130,
+      74
+    ]
+  },
+  {
+    "name": "sparkles",
+    "folder": "decorations",
+    "file": "public/assets/decorations/sparkles.png",
+    "dimensions": [
+      275,
+      179
+    ]
+  },
+  {
+    "name": "decorative-dots",
+    "folder": "decorations",
+    "file": "public/assets/decorations/decorative-dots.png",
+    "dimensions": [
+      74,
+      95
+    ]
+  },
+  {
+    "name": "coffee-mug",
+    "folder": "doodles",
+    "file": "public/assets/doodles/coffee-mug.png",
+    "dimensions": [
+      100,
+      105
+    ]
+  },
+  {
+    "name": "heart-mug",
+    "folder": "doodles",
+    "file": "public/assets/doodles/heart-mug.png",
+    "dimensions": [
+      100,
+      105
+    ]
+  },
+  {
+    "name": "study-books-stack",
+    "folder": "doodles",
+    "file": "public/assets/doodles/study-books-stack.png",
+    "dimensions": [
+      150,
+      90
+    ]
+  },
+  {
+    "name": "question-bubble",
+    "folder": "ui-elements",
+    "file": "public/assets/ui-elements/question-bubble.png",
+    "dimensions": [
+      100,
+      105
+    ]
+  }
+]

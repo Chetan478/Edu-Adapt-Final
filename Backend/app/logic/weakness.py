@@ -1,0 +1,3 @@
+"""
+WEAKNESS Logic Module
+"""
