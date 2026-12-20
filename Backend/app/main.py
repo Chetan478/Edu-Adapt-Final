@@ -4,12 +4,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from app.routes.auth import router as auth_router
 from app.database import engine
 from app.models import Base
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from app.routes.auth import router as auth_router
+from app.routes.chat import router as chat_router
 from app.routes.profile import router as profile_router
+from app.routes.quizzes import router as quizzes_router
+from app.routes.resources import router as resources_router
 from app.config import settings
 from app.utils.maintenance import cleanup_loop
 
@@ -35,6 +38,9 @@ app = FastAPI(
 
 app.include_router(auth_router)
 app.include_router(profile_router)
+app.include_router(chat_router)
+app.include_router(resources_router)
+app.include_router(quizzes_router)
 
 
 @app.middleware("http")
@@ -56,7 +62,7 @@ async def protect_browser_requests(request: Request, call_next):
             )
 
     response = await call_next(request)
-    if path.startswith(("/api/auth/", "/api/profile/")):
+    if path.startswith(("/api/auth/", "/api/profile/", "/api/ai-tutor/", "/api/resources/", "/api/quizzes/")):
         response.headers["Cache-Control"] = "no-store"
     return response
 

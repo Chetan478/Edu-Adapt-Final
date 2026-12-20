@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Sidebar from './Sidebar';
 import TopHeader from './TopHeader';
 import AccessibilityPanel from '../accessibility/AccessibilityPanel';
+import FloatingAITutor from '../ai/FloatingAITutor';
 
 export default function AppLayout({ children }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -42,6 +43,7 @@ export default function AppLayout({ children }) {
       </div>
 
       <AccessibilityPanel isOpen={a11yOpen} onClose={() => setA11yOpen(false)} />
+      <FloatingAITutor />
     </div>
   );
 }

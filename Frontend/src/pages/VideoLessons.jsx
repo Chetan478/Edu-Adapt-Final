@@ -1,98 +1,96 @@
 import { useState } from 'react';
-import { Play, Pause, Search, Volume2, Maximize2 } from 'lucide-react';
+import { ExternalLink, Play, Search } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
-import { videoLessonsData } from '../data/mockData';
+import { images } from '../assets/images';
 
-const subjectFilters = ['All', 'Operating Systems', 'DBMS', 'Data Structures', 'Computer Networks', 'Software Engineering'];
+// Clearly identified sample recommendations until RAG-based YouTube retrieval is connected.
+const sampleYouTubeVideos = [
+  {
+    id: 'yt-1',
+    title: 'Java Collections Framework & HashMap Internals',
+    channel: 'Engineering Simplified (Sample)',
+    subject: 'Java',
+    duration: '18:24',
+    thumbBg: 'linear-gradient(135deg, #FFE0D2, #FFF8EF)',
+    icon: images.icons.codeFile,
+    url: 'https://www.youtube.com/results?search_query=Java+Collections+HashMap+internals',
+  },
+  {
+    id: 'yt-2',
+    title: 'Database Normalization: 1NF, 2NF, 3NF & BCNF',
+    channel: 'Core CS Lectures (Sample)',
+    subject: 'DBMS',
+    duration: '15:40',
+    thumbBg: 'linear-gradient(135deg, #D9C7F7, #EFE6FD)',
+    icon: images.icons.database,
+    url: 'https://www.youtube.com/results?search_query=DBMS+normalization+3NF+BCNF',
+  },
+  {
+    id: 'yt-3',
+    title: 'TCP 3-Way Handshake & Congestion Control',
+    channel: 'Packet Academy (Sample)',
+    subject: 'Computer Networks',
+    duration: '12:15',
+    thumbBg: 'linear-gradient(135deg, #B7D8F7, #E8F3FD)',
+    icon: images.icons.networkTopology,
+    url: 'https://www.youtube.com/results?search_query=TCP+3+way+handshake+congestion+control',
+  },
+  {
+    id: 'yt-4',
+    title: 'UML Class & Sequence Diagrams Walkthrough',
+    channel: 'Software Design Studio (Sample)',
+    subject: 'Software Engineering',
+    duration: '14:08',
+    thumbBg: 'linear-gradient(135deg, #C9F0E5, #EBFBF6)',
+    icon: images.doodles.presentationBoard,
+    url: 'https://www.youtube.com/results?search_query=UML+class+sequence+diagrams',
+  },
+  {
+    id: 'yt-5',
+    title: 'Python Generators, Decorators & Async Basics',
+    channel: 'DevTrack Tutorials (Sample)',
+    subject: 'Python',
+    duration: '16:50',
+    thumbBg: 'linear-gradient(135deg, #B7D8F7, #C9F0E5)',
+    icon: images.icons.programmingLaptop,
+    url: 'https://www.youtube.com/results?search_query=Python+generators+decorators+async',
+  },
+  {
+    id: 'yt-6',
+    title: 'AWS Core Services: IAM, EC2, S3 & VPC',
+    channel: 'Cloud Essentials (Sample)',
+    subject: 'AWS',
+    duration: '21:10',
+    thumbBg: 'linear-gradient(135deg, #FFE0D2, #D9C7F7)',
+    icon: images.icons.cloudUpload,
+    url: 'https://www.youtube.com/results?search_query=AWS+IAM+EC2+S3+VPC+tutorial',
+  },
+];
+
+// Connected to future JSON2Video generation pipeline (empty until real videos are generated).
+const myGeneratedVideos = [];
 
 export default function VideoLessons() {
-  const [subject, setSubject] = useState('All');
+  const [activeTab, setActiveTab] = useState('youtube');
   const [search, setSearch] = useState('');
-  const [selectedVideo, setSelectedVideo] = useState(videoLessonsData[0]);
-  const [playing, setPlaying] = useState(false);
 
-  const filtered = videoLessonsData.filter((v) => {
-    const matchSub = subject === 'All' || v.subject === subject;
-    const matchQ = v.title.toLowerCase().includes(search.toLowerCase());
-    return matchSub && matchQ;
-  });
+  const filteredYouTube = sampleYouTubeVideos.filter(
+    (v) =>
+      v.title.toLowerCase().includes(search.toLowerCase()) ||
+      v.subject.toLowerCase().includes(search.toLowerCase()) ||
+      v.channel.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const filteredMyVideos = myGeneratedVideos.filter(
+    (v) =>
+      v.title.toLowerCase().includes(search.toLowerCase()) ||
+      v.subject.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div>
-      <PageHeader
-        section="Study Tools"
-        title="Video Lessons"
-      />
+      <PageHeader section="Learning Tools" title="Video Lessons" />
 
-      {/* Video Player Mockup */}
-      <div className="edu-card" style={{ marginBottom: 22 }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1.45fr) minmax(260px, 0.9fr)',
-            gap: 18,
-            alignItems: 'center',
-          }}
-        >
-          <div
-            style={{
-              borderRadius: 'var(--radius-lg)',
-              background: selectedVideo.thumbBg,
-              minHeight: 240,
-              padding: 24,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              border: '1px solid var(--border-color)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className="badge badge-navy">{selectedVideo.subject}</span>
-              <span className="badge badge-lavender">{selectedVideo.duration}</span>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-              <img
-                src={selectedVideo.icon}
-                alt={selectedVideo.title}
-                className="illustration-contain"
-                style={{ width: 82, height: 82 }}
-              />
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setPlaying((p) => !p)}
-              >
-                {playing ? <Pause size={16} /> : <Play size={16} />}
-                {playing ? 'Pause Lecture Preview' : 'Play Lecture Preview'}
-              </button>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-              <div className="progress-track" style={{ flex: 1 }}>
-                <div
-                  className="progress-fill"
-                  style={{ width: playing ? '62%' : '28%', background: 'var(--color-deep-navy)' }}
-                />
-              </div>
-              <Volume2 size={16} color="var(--color-deep-navy)" />
-              <Maximize2 size={16} color="var(--color-deep-navy)" />
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <span className="badge badge-mint" style={{ alignSelf: 'flex-start' }}>
-              {selectedVideo.level} Level
-            </span>
-            <h2 style={{ fontSize: '1.3rem', fontWeight: 900 }}>{selectedVideo.title}</h2>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-              Instructor: <strong>{selectedVideo.instructor}</strong> • {selectedVideo.views}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Filters & Search */}
       <div
         style={{
           display: 'flex',
@@ -100,25 +98,34 @@ export default function VideoLessons() {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 12,
-          marginBottom: 16,
+          marginBottom: 20,
         }}
       >
-        <div className="tabs-row">
-          {subjectFilters.map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`tab-btn ${subject === s ? 'active' : ''}`}
-              onClick={() => setSubject(s)}
-            >
-              {s}
-            </button>
-          ))}
+        {/* Exactly two primary tabs */}
+        <div className="tabs-row" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'my'}
+            className={`tab-btn ${activeTab === 'my' ? 'active' : ''}`}
+            onClick={() => setActiveTab('my')}
+          >
+            My Videos
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'youtube'}
+            className={`tab-btn ${activeTab === 'youtube' ? 'active' : ''}`}
+            onClick={() => setActiveTab('youtube')}
+          >
+            YouTube Videos
+          </button>
         </div>
 
-        <div style={{ position: 'relative', minWidth: 250 }}>
+        <div style={{ position: 'relative', minWidth: 240, flex: '0 1 300px' }}>
           <Search
-            size={16}
+            size={15}
             style={{
               position: 'absolute',
               left: 12,
@@ -130,62 +137,114 @@ export default function VideoLessons() {
           <input
             type="search"
             className="input-field"
-            style={{ paddingLeft: 36 }}
-            placeholder="Search video lessons..."
+            style={{ paddingLeft: 36, paddingTop: 9, paddingBottom: 9 }}
+            placeholder="Search videos..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
       </div>
 
-      {/* Video Gallery */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(265px, 1fr))',
-          gap: 16,
-        }}
-      >
-        {filtered.map((vid) => (
+      {activeTab === 'my' ? (
+        filteredMyVideos.length === 0 ? (
           <div
-            key={vid.id}
-            className="edu-card edu-card--interactive"
-            style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10, cursor: 'pointer' }}
-            onClick={() => {
-              setSelectedVideo(vid);
-              setPlaying(true);
+            className="edu-card"
+            style={{
+              padding: 44,
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 12,
             }}
           >
-            <div
-              style={{
-                borderRadius: 'var(--radius-md)',
-                background: vid.thumbBg,
-                height: 128,
-                padding: 12,
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                {vid.recommended && <span className="badge badge-navy">Recommended</span>}
-                <span className="badge badge-lavender" style={{ marginLeft: 'auto' }}>{vid.duration}</span>
-              </div>
-              <img
-                src={vid.icon}
-                alt={vid.title}
-                className="illustration-contain"
-                style={{ width: 54, height: 54, margin: '0 auto' }}
-              />
-            </div>
-
-            <h3 style={{ fontSize: '0.96rem', fontWeight: 800 }}>{vid.title}</h3>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              {vid.subject} • {vid.instructor}
+            <img
+              src={images.icons.videoFile}
+              alt=""
+              className="illustration-contain"
+              style={{ width: 64, height: 64 }}
+            />
+            <h2 style={{ fontSize: '1.08rem', fontWeight: 800 }}>No generated videos yet</h2>
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', maxWidth: 400 }}>
+              Generated lesson videos will appear here once video rendering is connected.
             </p>
           </div>
-        ))}
-      </div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 18 }}>
+            {filteredMyVideos.map((vid) => (
+              <div key={vid.id} className="edu-card edu-card--interactive" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div
+                  style={{
+                    borderRadius: 'var(--radius-md)',
+                    background: vid.thumbBg,
+                    height: 150,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'relative',
+                  }}
+                >
+                  <img src={vid.icon} alt="" style={{ width: 58, height: 58, objectFit: 'contain' }} />
+                  <span className="badge badge-navy" style={{ position: 'absolute', bottom: 10, right: 10 }}>
+                    {vid.duration}
+                  </span>
+                </div>
+                <h3 style={{ fontSize: '0.96rem', fontWeight: 800 }}>{vid.title}</h3>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{vid.subject}</div>
+                <button type="button" className="btn btn-primary btn-sm" style={{ marginTop: 'auto' }}>
+                  <Play size={14} /> Play
+                </button>
+              </div>
+            ))}
+          </div>
+        )
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+            Showing sample recommendations pending YouTube retrieval integration.
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 18 }}>
+            {filteredYouTube.map((vid) => (
+              <div
+                key={vid.id}
+                className="edu-card edu-card--interactive"
+                style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}
+              >
+                <div
+                  style={{
+                    borderRadius: 'var(--radius-md)',
+                    background: vid.thumbBg,
+                    height: 148,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'relative',
+                  }}
+                >
+                  <img src={vid.icon} alt="" className="illustration-contain" style={{ width: 56, height: 56 }} />
+                  <span className="badge badge-navy" style={{ position: 'absolute', bottom: 10, right: 10 }}>
+                    {vid.duration}
+                  </span>
+                </div>
+
+                <h3 style={{ fontSize: '0.96rem', fontWeight: 800, lineHeight: 1.35 }}>{vid.title}</h3>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{vid.channel}</div>
+
+                <a
+                  href={vid.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm"
+                  style={{ marginTop: 'auto' }}
+                >
+                  <ExternalLink size={14} /> Watch
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

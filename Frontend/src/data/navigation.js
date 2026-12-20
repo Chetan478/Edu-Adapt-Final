@@ -1,24 +1,47 @@
 export const navigationSections = [
   {
-    id: 'main-navigation',
-    title: 'MAIN NAVIGATION',
+    id: 'home',
+    title: 'HOME',
     items: [
-      { id: 'dashboard', label: 'Dashboard', path: '/dashboard', icon: 'LayoutDashboard' },
-      { id: 'my-courses', label: 'My Courses', path: '/courses', icon: 'GraduationCap' },
-      { id: 'my-materials', label: 'My Materials', path: '/materials', icon: 'FolderOpen' },
-      { id: 'ai-tutor', label: 'AI Tutor', path: '/ai-tutor', icon: 'Bot', badge: 'NEW' },
-      { id: 'learn', label: 'Learn', path: '/learn', icon: 'BookOpen' },
+      { id: 'home', label: 'Home', path: '/dashboard', icon: 'Home' },
+      { id: 'my-learning', label: 'My Learning', path: '/courses', icon: 'GraduationCap' },
     ],
   },
   {
-    id: 'study-tools',
-    title: 'STUDY TOOLS',
+    id: 'my-sets',
+    title: 'MY SETS',
     items: [
-      { id: 'educational-games', label: 'Educational Games', path: '/games', icon: 'Gamepad2', badge: 'NEW' },
-      { id: 'study-planner', label: 'Study Planner', path: '/study-planner', icon: 'CalendarDays' },
-      { id: 'ai-audio-studio', label: 'AI Audio Studio', path: '/audio-studio', icon: 'Headphones', badge: 'BETA' },
+      {
+        id: 'subjects-group',
+        label: 'Subjects',
+        icon: 'BookOpen',
+        path: '/courses',
+        children: [
+          { id: 'sub-java', label: 'Java', path: '/subjects/java', icon: 'Code2' },
+          { id: 'sub-dbms', label: 'DBMS', path: '/subjects/dbms', icon: 'Database' },
+          { id: 'sub-cn', label: 'Computer Networks', path: '/subjects/computer-networks', icon: 'Network' },
+          { id: 'sub-se', label: 'Software Engineering', path: '/subjects/software-engineering', icon: 'Layers3' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'extra-curriculum',
+    title: 'EXTRA-CURRICULUM',
+    items: [
+      { id: 'extra-python', label: 'Python', path: '/subjects/python', icon: 'Terminal' },
+      { id: 'extra-aws', label: 'AWS', path: '/subjects/aws', icon: 'Cloud' },
+      { id: 'extra-git', label: 'Git', path: '/subjects/git', icon: 'GitBranch' },
+    ],
+  },
+  {
+    id: 'learning-tools',
+    title: 'LEARNING TOOLS',
+    items: [
+      { id: 'ai-tutor', label: 'AI Tutor', path: '/ai-tutor', icon: 'Bot' },
       { id: 'video-lessons', label: 'Video Lessons', path: '/video-lessons', icon: 'PlayCircle' },
-      { id: 'notes-studio', label: 'Notes Studio', path: '/notes-studio', icon: 'FileText' },
+      { id: 'podcast', label: 'Podcast', path: '/podcast', icon: 'Headphones' },
+      { id: 'mind-maps', label: 'Mind Maps', path: '/mind-maps', icon: 'GitFork' },
       { id: 'flashcards', label: 'Flashcards', path: '/flashcards', icon: 'Layers' },
     ],
   },
@@ -27,21 +50,21 @@ export const navigationSections = [
     title: 'PROGRESS & SETTINGS',
     items: [
       { id: 'progress-insights', label: 'Progress & Insights', path: '/progress-insights', icon: 'BarChart3' },
-      { id: 'it-career-paths', label: 'IT Career Paths', path: '/career-paths', icon: 'Compass', badge: 'NEW' },
+      { id: 'it-career-paths', label: 'IT Career Paths', path: '/career-paths', icon: 'Compass' },
       { id: 'settings', label: 'Settings', path: '/settings', icon: 'Settings' },
-    ],
-  },
-  {
-    id: 'learning-practice',
-    title: 'LEARNING & PRACTICE',
-    items: [
-      { id: 'quizzes-tests', label: 'Quizzes & Tests', path: '/quizzes', icon: 'ClipboardCheck' },
-      { id: 'practice-lab', label: 'Practice Lab', path: '/practice-lab', icon: 'Code2', badge: 'BETA' },
-      { id: 'mind-maps', label: 'Mind Maps', path: '/mind-maps', icon: 'GitBranch' },
     ],
   },
 ];
 
 export const allNavItems = navigationSections.flatMap((section) =>
-  section.items.map((item) => ({ ...item, sectionTitle: section.title }))
+  section.items.flatMap((item) => {
+    const base = { ...item, sectionTitle: section.title };
+    if (item.children) {
+      return [
+        base,
+        ...item.children.map((ch) => ({ ...ch, sectionTitle: `${section.title} • ${item.label}` })),
+      ];
+    }
+    return [base];
+  })
 );
