@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import { subjectsData } from '../../data/subjects';
+import { subjectsCatalog } from '../../data/subjectsCatalog';
 
 export default function MySubjectsSection() {
+  const coreSubjects = subjectsCatalog.filter((s) => s.group === 'core');
+
   return (
     <section aria-labelledby="my-subjects-heading">
       <div
@@ -15,14 +17,14 @@ export default function MySubjectsSection() {
         <h2 id="my-subjects-heading" style={{ fontSize: '1.15rem', fontWeight: 800 }}>
           My Subjects
         </h2>
-        <span className="badge badge-blue">5 Core IT Subjects</span>
+        <span className="badge badge-blue">{coreSubjects.length} Core Subjects</span>
       </div>
 
       <div className="subjects-grid">
-        {subjectsData.map((sub) => (
+        {coreSubjects.map((sub) => (
           <Link
-            key={sub.id}
-            to="/courses"
+            key={sub.slug}
+            to={`/subjects/${sub.slug}`}
             className="edu-card edu-card--interactive"
             style={{
               padding: 16,
@@ -46,7 +48,7 @@ export default function MySubjectsSection() {
                 }}
               >
                 <img
-                  src={sub.illustration}
+                  src={sub.icon}
                   alt={sub.name}
                   className="illustration-contain"
                   style={{ width: '100%', height: '100%' }}

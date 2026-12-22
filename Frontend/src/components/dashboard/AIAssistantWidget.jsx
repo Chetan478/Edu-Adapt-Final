@@ -2,34 +2,25 @@ import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { images } from '../../assets/images';
+import { useAITutor, WELCOME_MESSAGE } from '../../context/AITutorContext';
 
 const suggested = [
-  'Explain CPU scheduling vs paging',
-  'Difference between 3NF and BCNF?',
-  'Summarize TCP 3-way handshake',
+  'Explain 3NF vs BCNF',
+  'Java HashMap internals',
+  'TCP 3-way handshake',
 ];
 
 export default function AIAssistantWidget() {
+  const { messages, streamingContent, sending, sendMessage } = useAITutor();
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      sender: 'ai',
-      text: "Hi! I'm your AI Tutor. Ask me anything, and I'll explain it step by step.",
-    },
-  ]);
 
-  const sendQuestion = (questionText) => {
-    const q = questionText.trim();
-    if (!q) return;
-    setMessages((prev) => [
-      ...prev,
-      { sender: 'user', text: q },
-      {
-        sender: 'ai',
-        text: `Great question on "${q}"! In brief: break the concept into core rules, trace a small example, and test yourself with a 3-question mini quiz in AI Tutor.`,
-      },
-    ]);
+  const recentMessages = messages.slice(-4);
+
+  const handleSubmit = async (text) => {
+    const q = (text ?? input).trim();
+    if (!q || sending) return;
     setInput('');
+    await sendMessage(q);
   };
 
   return (
@@ -56,7 +47,7 @@ export default function AIAssistantWidget() {
           src={images.robots.waving}
           alt="AI Robot Mascot"
           className="illustration-contain"
-          style={{ width: 92, height: 92, flexShrink: 0 }}
+          style={{ width: 84, height: 84, flexShrink: 0 }}
         />
 
         <div
@@ -69,24 +60,36 @@ export default function AIAssistantWidget() {
             overflowY: 'auto',
           }}
         >
-          {messages.map((msg, idx) => (
-            <div
-              key={idx}
-              style={{
-                alignSelf: msg.sender === 'user' ? 'flex-end' : 'flex-start',
-                background:
-                  msg.sender === 'user' ? 'var(--color-deep-navy)' : 'var(--bg-surface-alt)',
-                color: msg.sender === 'user' ? '#fff' : 'var(--text-primary)',
-                border: '1px solid var(--border-color)',
-                padding: '9px 12px',
-                borderRadius: 14,
-                fontSize: '0.84rem',
-                maxWidth: '94%',
-              }}
-            >
-              {msg.text}
+          {recentMessages.length === 0 && !streamingContent ? (
+            <div className="tutor-msg tutor-msg--ai" style={{ fontSize: '0.84rem' }}>
+              {WELCOME_MESSAGE}
             </div>
-          ))}
+          ) : (
+            recentMessages.map((msg) => (
+              <div
+                key={msg.id}
+                style={{
+                  alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start',
+                  background: msg.role === 'user' ? 'var(--color-deep-navy)' : 'var(--bg-surface-alt)',
+                  color: msg.role === 'user' ? '#fff' : 'var(--text-primary)',
+                  border: '1px solid var(--border-color)',
+                  padding: '8px 12px',
+                  borderRadius: 14,
+                  fontSize: '0.83rem',
+                  maxWidth: '94%',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {msg.content.slice(0, 220)}{msg.content.length > 220 ? '...' : ''}
+              </div>
+            ))
+          )}
+          {streamingContent && (
+            <div className="tutor-msg tutor-msg--ai" style={{ fontSize: '0.83rem' }}>
+              {streamingContent.slice(0, 220)}
+            </div>
+          )}
         </div>
       </div>
 
@@ -95,7 +98,7 @@ export default function AIAssistantWidget() {
           <button
             key={s}
             type="button"
-            onClick={() => sendQuestion(s)}
+            onClick={() => handleSubmit(s)}
             style={{
               border: '1px solid var(--border-color)',
               background: 'var(--bg-surface-alt)',
@@ -115,7 +118,7 @@ export default function AIAssistantWidget() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          sendQuestion(input);
+          handleSubmit();
         }}
         style={{ display: 'flex', gap: 8 }}
       >
@@ -138,6 +141,7 @@ export default function AIAssistantWidget() {
             flexShrink: 0,
           }}
           aria-label="Send message to AI Tutor"
+          disabled={sending}
         >
           <Send size={16} />
         </button>

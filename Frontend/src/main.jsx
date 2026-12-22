@@ -5,6 +5,7 @@ import './styles/global.css';
 import './styles/components.css';
 import './styles/layout.css';
 import './styles/doodles.css';
+import './styles/ai-tutor.css';
 import './styles/responsive.css';
 import App from './App.jsx';
 

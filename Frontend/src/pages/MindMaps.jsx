@@ -1,23 +1,58 @@
-import { useState } from 'react';
-import { GitBranch, Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { GitFork, Plus, Search } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
 import Modal from '../components/common/Modal';
 import { mindMapsData } from '../data/mockData';
+import { images } from '../assets/images';
 
-const subjectTabs = ['All', 'Operating Systems', 'DBMS', 'Computer Networks'];
+const SUBJECT_TABS = ['All', 'Operating Systems', 'DBMS', 'Computer Networks', 'Java', 'Software Engineering'];
 
 export default function MindMaps() {
-  const [maps, setMaps] = useState(mindMapsData);
+  const [maps, setMaps] = useState([
+    ...mindMapsData.map((m, idx) => ({ ...m, mine: idx === 0 })),
+    {
+      id: 'mm-java',
+      title: 'Java Collections & Concurrency',
+      subject: 'Java',
+      nodesCount: 9,
+      updated: 'Recently',
+      mine: false,
+      center: 'Java Core',
+      branches: [
+        { title: 'Collections', color: '#FFE0D2', children: ['List / Set / Map', 'HashMap Internals', 'Comparable'] },
+        { title: 'Streams', color: '#D9C7F7', children: ['map & filter', 'Collectors', 'Lambdas'] },
+        { title: 'Threads', color: '#C9F0E5', children: ['Runnable / Callable', 'Locks', 'ExecutorService'] },
+      ],
+    },
+  ]);
   const [subject, setSubject] = useState('All');
+  const [search, setSearch] = useState('');
   const [activeMapId, setActiveMapId] = useState(mindMapsData[0].id);
+  const [recentIds, setRecentIds] = useState([mindMapsData[0].id]);
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
-  const [newSubject, setNewSubject] = useState('Operating Systems');
+  const [newSubject, setNewSubject] = useState('DBMS');
   const [newBranch, setNewBranch] = useState('Core Concepts');
 
-  const visibleMaps =
-    subject === 'All' ? maps : maps.filter((m) => m.subject === subject);
   const activeMap = maps.find((m) => m.id === activeMapId) || maps[0];
+
+  const visibleMaps = useMemo(() => {
+    return maps.filter((m) => {
+      const matchSub = subject === 'All' || m.subject === subject;
+      const matchQ =
+        m.title.toLowerCase().includes(search.toLowerCase()) ||
+        m.subject.toLowerCase().includes(search.toLowerCase());
+      return matchSub && matchQ;
+    });
+  }, [maps, subject, search]);
+
+  const myMaps = visibleMaps.filter((m) => m.mine);
+  const recommendedMaps = visibleMaps.filter((m) => !m.mine);
+
+  const openMap = (mm) => {
+    setActiveMapId(mm.id);
+    setRecentIds((prev) => [mm.id, ...prev.filter((id) => id !== mm.id)].slice(0, 3));
+  };
 
   const handleCreate = (e) => {
     e.preventDefault();
@@ -28,22 +63,73 @@ export default function MindMaps() {
       subject: newSubject,
       nodesCount: 6,
       updated: 'Just now',
+      mine: true,
       center: newTitle.trim(),
       branches: [
-        { title: newBranch.trim() || 'Key Pillar', color: '#D9C7F7', children: ['Definition', 'Worked Example'] },
-        { title: 'Exam Focus', color: '#C9F0E5', children: ['Formulas', 'Edge Cases'] },
+        { title: newBranch.trim() || 'Core Idea', color: '#D9C7F7', children: ['Definition', 'Example'] },
+        { title: 'Exam Focus', color: '#C9F0E5', children: ['Key Rules', 'Edge Cases'] },
       ],
     };
     setMaps((prev) => [created, ...prev]);
-    setActiveMapId(created.id);
+    openMap(created);
     setNewTitle('');
     setCreateOpen(false);
   };
 
+  const renderMapCard = (mm) => (
+    <div
+      key={mm.id}
+      className="edu-card edu-card--interactive"
+      style={{
+        borderColor: mm.id === activeMap.id ? 'var(--color-lavender-deep)' : undefined,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 10,
+      }}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span className="badge badge-blue">{mm.subject}</span>
+        <GitFork size={16} color="var(--color-lavender-deep)" />
+      </div>
+      {/* Mini connected-node preview */}
+      <div
+        style={{
+          background: 'var(--bg-surface-alt)',
+          borderRadius: 12,
+          padding: 12,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 6,
+        }}
+      >
+        <div style={{ padding: '3px 10px', borderRadius: 999, background: 'var(--color-deep-navy)', color: '#fff', fontSize: '0.7rem', fontWeight: 700 }}>
+          {mm.center}
+        </div>
+        <div style={{ width: 2, height: 10, background: 'var(--border-strong)' }} />
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+          {mm.branches.slice(0, 3).map((b) => (
+            <span key={b.title} style={{ padding: '2px 8px', borderRadius: 999, background: b.color, color: '#24234A', fontSize: '0.68rem', fontWeight: 700 }}>
+              {b.title}
+            </span>
+          ))}
+        </div>
+      </div>
+      <h3 style={{ fontSize: '0.98rem', fontWeight: 800 }}>{mm.title}</h3>
+      <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+        {mm.nodesCount} nodes • {mm.updated}
+      </span>
+      <button type="button" className="btn btn-outline btn-sm" style={{ marginTop: 'auto' }} onClick={() => openMap(mm)}>
+        Open Diagram
+      </button>
+    </div>
+  );
+
   return (
     <div>
+      {/* Title only — no explanatory description below title */}
       <PageHeader
-        section="Learning & Practice"
+        section="Learning Tools"
         title="Mind Maps"
         actions={
           <button type="button" className="btn btn-primary btn-sm" onClick={() => setCreateOpen(true)}>
@@ -52,18 +138,20 @@ export default function MindMaps() {
         }
       />
 
-      {/* Connected-Node Mind Map Canvas Preview */}
+      {/* Connected-Node Mind Map Preview */}
       <div className="edu-card edu-card--lavender" style={{ marginBottom: 24 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
-          <div>
-            <span className="badge badge-navy">{activeMap.subject}</span>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 900, marginTop: 4 }}>{activeMap.title}</h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <img src={images.icons.networkTopology} alt="" style={{ width: 34, height: 34, objectFit: 'contain' }} />
+            <div>
+              <span className="badge badge-navy">{activeMap.subject}</span>
+              <h2 style={{ fontSize: '1.18rem', fontWeight: 900, marginTop: 4 }}>{activeMap.title}</h2>
+            </div>
           </div>
-          <span className="badge badge-mint">{activeMap.nodesCount} Connected Nodes</span>
+          <span className="badge badge-mint">{activeMap.nodesCount} Nodes</span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-          {/* Center Root Node */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
           <div
             style={{
               padding: '12px 24px',
@@ -71,14 +159,13 @@ export default function MindMaps() {
               background: 'var(--color-deep-navy)',
               color: '#FFFFFF',
               fontWeight: 900,
-              fontSize: '1rem',
+              fontSize: '0.98rem',
               boxShadow: 'var(--shadow-md)',
             }}
           >
             {activeMap.center}
           </div>
-
-          {/* Branch Connectors */}
+          <div style={{ width: 2, height: 18, background: 'var(--border-strong)' }} />
           <div
             style={{
               display: 'grid',
@@ -102,18 +189,17 @@ export default function MindMaps() {
               >
                 <div
                   style={{
-                    padding: '6px 12px',
+                    padding: '5px 12px',
                     borderRadius: 'var(--radius-full)',
                     background: branch.color,
                     color: 'var(--color-deep-navy)',
                     fontWeight: 800,
-                    fontSize: '0.86rem',
+                    fontSize: '0.84rem',
                     alignSelf: 'flex-start',
                   }}
                 >
                   {branch.title}
                 </div>
-
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingLeft: 10, borderLeft: `2px dashed ${branch.color}` }}>
                   {branch.children.map((ch) => (
                     <div
@@ -136,53 +222,74 @@ export default function MindMaps() {
         </div>
       </div>
 
-      {/* Gallery */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
-        <h2 style={{ fontSize: '1.12rem', fontWeight: 800 }}>Mind Map Gallery</h2>
-        <div className="tabs-row">
-          {subjectTabs.map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`tab-btn ${subject === s ? 'active' : ''}`}
-              onClick={() => setSubject(s)}
-            >
-              {s}
-            </button>
-          ))}
+      {/* Filters & Search */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+        <div className="tabs-scroll-wrap" style={{ maxWidth: '100%' }}>
+          <div className="tabs-row">
+            {SUBJECT_TABS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={`tab-btn ${subject === s ? 'active' : ''}`}
+                onClick={() => setSubject(s)}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ position: 'relative', minWidth: 220, flex: '0 1 280px' }}>
+          <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+          <input
+            type="search"
+            className="input-field"
+            style={{ paddingLeft: 36, paddingTop: 9, paddingBottom: 9 }}
+            placeholder="Search mind maps..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
-        {visibleMaps.map((mm) => (
-          <div
-            key={mm.id}
-            className="edu-card edu-card--interactive"
-            style={{
-              borderColor: mm.id === activeMap.id ? 'var(--color-lavender-deep)' : undefined,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 10,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="badge badge-blue">{mm.subject}</span>
-              <GitBranch size={17} color="var(--color-lavender-deep)" />
-            </div>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800 }}>{mm.title}</h3>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              {mm.nodesCount} nodes • Updated {mm.updated}
-            </span>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={() => setActiveMapId(mm.id)}
-            >
-              Preview Diagram
-            </button>
+      {/* Recently Accessed */}
+      {recentIds.length > 0 && !search && subject === 'All' && (
+        <section style={{ marginBottom: 22 }}>
+          <h3 style={{ fontSize: '1rem', fontWeight: 800, marginBottom: 10 }}>Recently Accessed</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
+            {recentIds.map((id) => maps.find((m) => m.id === id)).filter(Boolean).map((mm) => (
+              <button
+                key={mm.id}
+                type="button"
+                className="edu-card edu-card--interactive"
+                style={{ padding: 12, textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}
+                onClick={() => openMap(mm)}
+              >
+                <GitFork size={16} color="var(--color-lavender-deep)" />
+                <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>{mm.title}</span>
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+        </section>
+      )}
+
+      {myMaps.length > 0 && (
+        <section style={{ marginBottom: 22 }}>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: 12 }}>My Mind Maps</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
+            {myMaps.map(renderMapCard)}
+          </div>
+        </section>
+      )}
+
+      {recommendedMaps.length > 0 && (
+        <section>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: 12 }}>Recommended Mind Maps</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
+            {recommendedMaps.map(renderMapCard)}
+          </div>
+        </section>
+      )}
 
       <Modal isOpen={createOpen} onClose={() => setCreateOpen(false)} title="Create Mind Map">
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -191,7 +298,7 @@ export default function MindMaps() {
             <input
               type="text"
               className="input-field"
-              placeholder="e.g., Sorting Algorithms Overview"
+              placeholder="e.g., Java Exception Hierarchy"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               required
@@ -199,18 +306,16 @@ export default function MindMaps() {
           </div>
           <div className="form-group">
             <label className="form-label">Subject</label>
-            <select
-              className="select-field"
-              value={newSubject}
-              onChange={(e) => setNewSubject(e.target.value)}
-            >
-              <option>Operating Systems</option>
+            <select className="select-field" value={newSubject} onChange={(e) => setNewSubject(e.target.value)}>
+              <option>Java</option>
               <option>DBMS</option>
               <option>Computer Networks</option>
+              <option>Software Engineering</option>
+              <option>Operating Systems</option>
             </select>
           </div>
           <div className="form-group">
-            <label className="form-label">Primary Branch Label</label>
+            <label className="form-label">Primary Branch</label>
             <input
               type="text"
               className="input-field"
@@ -218,9 +323,7 @@ export default function MindMaps() {
               onChange={(e) => setNewBranch(e.target.value)}
             />
           </div>
-          <button type="submit" className="btn btn-primary">
-            Generate Mind Map Preview
-          </button>
+          <button type="submit" className="btn btn-primary">Create Mind Map</button>
         </form>
       </Modal>
     </div>

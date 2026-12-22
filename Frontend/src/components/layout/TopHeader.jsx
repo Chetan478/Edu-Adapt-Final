@@ -17,7 +17,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../hooks/useAuth';
 import { useAccessibility } from '../../hooks/useAccessibility';
 import { allNavItems } from '../../data/navigation';
-import { subjectsData } from '../../data/subjects';
+import { subjectsCatalog } from '../../data/subjectsCatalog';
 import StudentIllustration from '../illustrations/StudentIllustration';
 
 export default function TopHeader({ onOpenMobileMenu, onOpenAccessibility }) {
@@ -75,17 +75,17 @@ export default function TopHeader({ onOpenMobileMenu, onOpenAccessibility }) {
             subtitle: item.sectionTitle,
             path: item.path,
           })),
-        ...subjectsData
+        ...subjectsCatalog
           .filter(
             (sub) =>
               sub.name.toLowerCase().includes(query.toLowerCase()) ||
               sub.currentTopic.toLowerCase().includes(query.toLowerCase())
           )
           .map((sub) => ({
-            id: sub.id,
+            id: sub.slug,
             title: sub.name,
             subtitle: `Subject • ${sub.currentTopic}`,
-            path: '/courses',
+            path: `/subjects/${sub.slug}`,
           })),
       ].slice(0, 7)
     : [];

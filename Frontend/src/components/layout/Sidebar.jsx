@@ -1,23 +1,24 @@
 import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard,
+  Home,
   GraduationCap,
-  FolderOpen,
-  Bot,
   BookOpen,
-  Gamepad2,
-  CalendarDays,
-  Headphones,
+  Code2,
+  Database,
+  Network,
+  Layers3,
+  Terminal,
+  Cloud,
+  GitBranch,
+  Bot,
   PlayCircle,
-  FileText,
+  Headphones,
+  GitFork,
   Layers,
   BarChart3,
   Compass,
   Settings,
-  ClipboardCheck,
-  Code2,
-  GitBranch,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -28,36 +29,46 @@ import { useAuth } from '../../hooks/useAuth';
 import StudentIllustration from '../illustrations/StudentIllustration';
 
 const iconMap = {
-  LayoutDashboard,
+  Home,
   GraduationCap,
-  FolderOpen,
-  Bot,
   BookOpen,
-  Gamepad2,
-  CalendarDays,
-  Headphones,
+  Code2,
+  Database,
+  Network,
+  Layers3,
+  Terminal,
+  Cloud,
+  GitBranch,
+  Bot,
   PlayCircle,
-  FileText,
+  Headphones,
+  GitFork,
   Layers,
   BarChart3,
   Compass,
   Settings,
-  ClipboardCheck,
-  Code2,
-  GitBranch,
 };
 
 export default function Sidebar({ collapsed, onToggleCollapse, onCloseMobile }) {
   const { user } = useAuth();
+  const location = useLocation();
   const [openSections, setOpenSections] = useState({
-    'main-navigation': true,
-    'study-tools': true,
+    home: true,
+    'my-sets': true,
+    'extra-curriculum': true,
+    'learning-tools': true,
     'progress-settings': true,
-    'learning-practice': true,
+  });
+  const [openGroups, setOpenGroups] = useState({
+    'subjects-group': true,
   });
 
   const toggleSection = (id) => {
     setOpenSections((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleGroup = (id) => {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -107,6 +118,61 @@ export default function Sidebar({ collapsed, onToggleCollapse, onCloseMobile }) 
                 <div className="nav-section-items">
                   {section.items.map((item) => {
                     const Icon = iconMap[item.icon] || BookOpen;
+
+                    if (item.children?.length) {
+                      const groupOpen = openGroups[item.id] ?? true;
+                      const anyChildActive = item.children.some((c) =>
+                        location.pathname.startsWith(c.path)
+                      );
+
+                      return (
+                        <div key={item.id} className="nav-nested-group">
+                          <button
+                            type="button"
+                            className={`nav-item-link nav-group-toggle ${anyChildActive ? 'group-active' : ''}`}
+                            onClick={() => toggleGroup(item.id)}
+                            aria-expanded={groupOpen}
+                            title={collapsed ? item.label : undefined}
+                          >
+                            <Icon size={18} className="nav-item-icon" />
+                            <span className="nav-item-label">{item.label}</span>
+                            {!collapsed && (
+                              <ChevronDown
+                                size={14}
+                                style={{
+                                  marginLeft: 'auto',
+                                  transform: groupOpen ? 'rotate(0deg)' : 'rotate(-90deg)',
+                                  transition: 'transform 160ms ease',
+                                }}
+                              />
+                            )}
+                          </button>
+
+                          {(groupOpen || collapsed) && (
+                            <div className="nav-nested-children">
+                              {item.children.map((child) => {
+                                const ChildIcon = iconMap[child.icon] || BookOpen;
+                                return (
+                                  <NavLink
+                                    key={child.id}
+                                    to={child.path}
+                                    onClick={onCloseMobile}
+                                    title={collapsed ? child.label : undefined}
+                                    className={({ isActive }) =>
+                                      `nav-item-link nav-subitem-link ${isActive ? 'active' : ''}`
+                                    }
+                                  >
+                                    <ChildIcon size={15} className="nav-item-icon" />
+                                    <span className="nav-item-label">{child.label}</span>
+                                  </NavLink>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+
                     return (
                       <NavLink
                         key={item.id}
@@ -119,17 +185,6 @@ export default function Sidebar({ collapsed, onToggleCollapse, onCloseMobile }) 
                       >
                         <Icon size={18} className="nav-item-icon" />
                         <span className="nav-item-label">{item.label}</span>
-                        {item.badge && (
-                          <span
-                            className={`nav-pill-tag ${
-                              item.badge === 'NEW'
-                                ? 'nav-pill-tag--new'
-                                : 'nav-pill-tag--beta'
-                            }`}
-                          >
-                            {item.badge}
-                          </span>
-                        )}
                       </NavLink>
                     );
                   })}

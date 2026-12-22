@@ -30,6 +30,14 @@ class Settings(BaseSettings):
         "http://127.0.0.1:8000",
     ])
 
+    GROQ_API_KEY: SecretStr = SecretStr("")
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    AI_TUTOR_RATE_LIMIT: int = Field(default=30, ge=1)
+    AI_TUTOR_RATE_WINDOW_SECONDS: int = Field(default=60, ge=1)
+
+    UPLOAD_STORAGE_DIR: str = "storage/uploads"
+    MAX_UPLOAD_SIZE_MB: int = Field(default=25, ge=1, le=200)
+
     @field_validator("OTP_SECRET")
     @classmethod
     def require_local_secret(cls, secret: SecretStr) -> SecretStr:

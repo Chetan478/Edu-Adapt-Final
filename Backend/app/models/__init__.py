@@ -11,3 +11,6 @@ from app.models.session import UserSession
 from .otp import PasswordResetOTP
 from .profile import UserProfile
 from .rate_limit import AuthRateLimit
+from .chat import ChatProject, ChatConversation, ChatMessage
+from .resource import ResourceFolder, ResourceItem
+from .quiz import QuizAttempt

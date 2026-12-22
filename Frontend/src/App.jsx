@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { UserPreferencesProvider } from './context/UserPreferencesContext';
 import { AccessibilityProvider } from './context/AccessibilityContext';
+import { AITutorProvider } from './context/AITutorContext';
 import { useAuth } from './hooks/useAuth';
 import { usePreferences } from './hooks/usePreferences';
 import AppLayout from './components/layout/AppLayout';
@@ -31,6 +32,7 @@ import Settings from './pages/Settings';
 import QuizzesTests from './pages/QuizzesTests';
 import PracticeLab from './pages/PracticeLab';
 import MindMaps from './pages/MindMaps';
+import SubjectWorkspace from './pages/SubjectWorkspace';
 
 function SessionGate({ children }) {
   const { initializing } = useAuth();
@@ -88,7 +90,8 @@ export default function App() {
       <AccessibilityProvider>
         <AuthProvider>
           <UserPreferencesProvider>
-            <BrowserRouter>
+            <AITutorProvider>
+              <BrowserRouter>
               <SessionGate>
                 <Routes>
                   <Route path="/" element={<RootRedirect />} />
@@ -107,6 +110,8 @@ export default function App() {
                   {/* Main Navigation */}
                   <Route path="/dashboard" element={<ProtectedShell><Dashboard /></ProtectedShell>} />
                   <Route path="/courses" element={<ProtectedShell><MyCourses /></ProtectedShell>} />
+                  <Route path="/my-learning" element={<ProtectedShell><MyCourses /></ProtectedShell>} />
+                  <Route path="/subjects/:subjectSlug" element={<ProtectedShell><SubjectWorkspace /></ProtectedShell>} />
                   <Route path="/materials" element={<ProtectedShell><MyMaterials /></ProtectedShell>} />
                   <Route path="/ai-tutor" element={<ProtectedShell><AITutor /></ProtectedShell>} />
                   <Route path="/learn" element={<ProtectedShell><Learn /></ProtectedShell>} />
@@ -115,6 +120,7 @@ export default function App() {
                   <Route path="/games" element={<ProtectedShell><EducationalGames /></ProtectedShell>} />
                   <Route path="/study-planner" element={<ProtectedShell><StudyPlanner /></ProtectedShell>} />
                   <Route path="/audio-studio" element={<ProtectedShell><AudioStudio /></ProtectedShell>} />
+                  <Route path="/podcast" element={<ProtectedShell><AudioStudio /></ProtectedShell>} />
                   <Route path="/video-lessons" element={<ProtectedShell><VideoLessons /></ProtectedShell>} />
                   <Route path="/notes-studio" element={<ProtectedShell><NotesStudio /></ProtectedShell>} />
                   <Route path="/flashcards" element={<ProtectedShell><Flashcards /></ProtectedShell>} />
@@ -132,7 +138,8 @@ export default function App() {
                   <Route path="*" element={<RootRedirect />} />
                 </Routes>
               </SessionGate>
-            </BrowserRouter>
+              </BrowserRouter>
+            </AITutorProvider>
           </UserPreferencesProvider>
         </AuthProvider>
       </AccessibilityProvider>

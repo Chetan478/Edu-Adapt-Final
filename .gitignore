@@ -45,3 +45,7 @@ Thumbs.db
 # Local secrets and private keys
 *.pem
 *.key
+
+# Uploaded user files (persistent local storage)
+Backend/storage/
+storage/uploads/
